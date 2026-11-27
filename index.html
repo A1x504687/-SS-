@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="RESCUE 360 - إرشادات الطوارئ والاستعداد والاستغاثة">
+<link rel="manifest" href="manifest.webmanifest">
+<title>RESCUE 360 | منظومة الطوارئ</title>
+
+<!-- التقاط beforeinstallprompt في أبكر لحظة ممكنة -->
+<script>
+window.__bip = null;
+window.__bipReady = false;
+window.addEventListener('beforeinstallprompt', function(e){
+  e.preventDefault();
+  window.__bip = e;
+  window.__bipReady = true;
+  try { window.dispatchEvent(new CustomEvent('bip-ready')); } catch(_){}
+});
+window.addEventListener('appinstalled', function(){
+  window.__bip = null;
+  try { window.dispatchEvent(new CustomEvent('bip-installed')); } catch(_){}
+});
+</script>
+
+<style>
+:root{--bg:#0a1220;--panel:#121f31;--panel2:#192a40;--text:#f1f6fb;--muted:#aebdce;--line:#2c4058;--red:#ff5364;--orange:#ffa34d;--blue:#4da9ff;--cyan:#42d5d0;--green:#53d69a;--gold:#f2c66d;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 95% 0%,#1b3a53 0,transparent 28%),radial-gradient(circle at 0% 35%,#33233b 0,transparent 24%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh;-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:#7dcaff}
+.app{max-width:1180px;margin:auto;padding:12px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 16px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,var(--red),var(--orange));display:grid;place-items:center;font-size:25px;box-shadow:0 8px 30px #ff536455}
+.brand h1{font-size:19px;margin:0;letter-spacing:1px}
+.brand small{color:var(--muted)}
+.top-actions{display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:12px;transition:filter .15s, transform .1s}
+.btn:hover{filter:brightness(1.14)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(135deg,#287ed0,#36b8c2);border:0}
+.btn.danger{background:linear-gradient(135deg,#e63e54,#ff8150);border:0;color:white}
+.btn.good{background:#1b7559;border:0}
+.btn.ghost{background:transparent}
+.btn.icon{font-size:22px;padding:7px 12px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.hero{border:1px solid #ffffff18;border-radius:25px;padding:23px;background:linear-gradient(115deg,#a82f4a55,#c66b2850 48%,#176c8955),linear-gradient(135deg,#18283d,#111a2a);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"360";position:absolute;left:15px;top:-38px;font-size:170px;font-weight:900;color:#ffffff09;pointer-events:none}
+.eyebrow{color:#ffd7a5;font-size:12px;letter-spacing:2px;font-weight:800}
+.hero h2{font-size:clamp(27px,5vw,43px);margin:8px 0}
+.hero p{color:#d5e0eb;max-width:720px;line-height:1.85;margin:0 0 18px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:23px 2px 11px}
+.section-head h3{margin:0;font-size:20px}
+.muted{color:var(--muted)}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.quick button{min-height:98px;border-radius:17px;border:1px solid #ffffff16;color:white;text-align:right;padding:13px;background:linear-gradient(145deg,#263b55,#17253a);transition:transform .12s}
+.quick button:active{transform:scale(.97)}
+.quick button:nth-child(2){background:linear-gradient(145deg,#6b3540,#2d2638)}
+.quick button:nth-child(3){background:linear-gradient(145deg,#68452c,#302b36)}
+.quick button:nth-child(4){background:linear-gradient(145deg,#1c5b60,#1a2c42)}
+.quick b{display:block;font-size:16px;margin-top:7px}
+.quick .ico{font-size:24px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.tile{border:1px solid var(--line);border-radius:16px;padding:14px;background:#ffffff06;cursor:pointer;transition:transform .15s, border-color .15s}
+.tile:hover{transform:translateY(-2px);border-color:#64b9e5}
+.tile .ico{font-size:25px}
+.tile h4{margin:7px 0 4px}
+.tile p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.view{display:none}
+.view.active{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.back{margin:8px 0 14px}
+.content{line-height:1.9;color:#dce7f2}
+.content h3{color:white}
+.steps{padding-right:22px}
+.steps li{margin:8px 0}
+.alert{border-right:4px solid var(--orange);background:#ff9d4518;padding:12px 14px;border-radius:10px;margin:12px 0;color:#ffe3c4;line-height:1.8}
+.alert.red{border-color:var(--red);background:#ff536418;color:#ffd9de}
+.alert.green{border-color:var(--green);background:#53d69a15;color:#d4ffeb}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.number{background:#ffffff08;border:1px solid var(--line);border-radius:14px;padding:12px}
+.number strong{font-size:23px;display:block;color:var(--gold);direction:ltr;text-align:right}
+.number button{margin-top:8px;width:100%}
+.field{display:grid;gap:6px;margin:10px 0}
+.field label{color:var(--muted);font-size:13px}
+.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#0c1726;color:white;outline:none}
+.field input:focus,.field textarea:focus{border-color:#4da9ff}
+.field textarea{min-height:90px;resize:vertical}
+.row{display:flex;gap:9px;flex-wrap:wrap}
+.row>*{flex:1;min-width:0}
+.result{padding:12px;border-radius:12px;background:#ffffff09;border:1px solid var(--line);margin-top:10px;word-break:break-word}
+.checklist{display:grid;gap:8px}
+.check{display:flex;align-items:flex-start;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#ffffff05;cursor:pointer}
+.check input{margin-top:5px;accent-color:var(--green);width:18px;height:18px;cursor:pointer}
+.progress{height:9px;background:#ffffff15;border-radius:20px;overflow:hidden}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));width:0;transition:width .3s}
+.footer{padding:26px 8px;text-align:center;color:var(--muted);font-size:12px}
+.hidden{display:none!important}
+.tag{font-size:11px;border-radius:20px;padding:4px 8px;background:#ffffff12;color:#d7e7f5}
+.sos-big{font-size:21px;padding:14px 21px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);background:#eff7ff;color:#122033;padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);z-index:80;opacity:0;visibility:hidden;max-width:90%;text-align:center;transition:opacity .25s, transform .25s, visibility .25s;font-weight:600}
+.toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.toast.err{background:#ff5364;color:white}
+.toast.ok{background:#53d69a;color:#04231a}
+.drawer-shade{position:fixed;inset:0;background:#0009;z-index:40;opacity:0;visibility:hidden;transition:opacity .25s, visibility .25s}
+.drawer{position:fixed;z-index:41;right:0;top:0;height:100dvh;width:min(330px,88vw);background:linear-gradient(160deg,#172a42,#0c1625);border-left:1px solid #ffffff22;transform:translateX(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);padding:17px;overflow:auto;box-shadow:-20px 0 60px #0008}
+.drawer.open{transform:translateX(0)}
+.drawer-shade.open{opacity:1;visibility:visible}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.drawer nav{display:grid;gap:7px}
+.navbtn{width:100%;text-align:right;padding:12px;border-radius:12px;border:1px solid transparent;background:#ffffff08;color:var(--text);transition:background .12s}
+.navbtn:hover,.navbtn.active{background:#2a4964;border-color:#527b9b}
+.navgroup{color:#91a9c2;font-size:11px;margin:13px 6px 3px;font-weight:700;letter-spacing:1px}
+.installbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#163d48;border:1px solid #2c7a80;border-radius:15px;padding:12px;margin-top:13px;flex-wrap:wrap}
+.small{font-size:12px}
+.pillrow{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border-radius:999px;padding:7px 11px;background:#ffffff0b;border:1px solid var(--line);font-size:12px;display:inline-flex;align-items:center;gap:6px}
+.pill.ok{border-color:#2c7a80;background:#163d48;color:#d1f7ff}
+.pill.warn{border-color:#8a4a20;background:#5a2a10;color:#ffd9a5}
+.pill.err{border-color:#7c2233;background:#3a1220;color:#ffb2ba}
+.offline-bar{background:#5a2a10;color:#ffd9a5;border-bottom:1px solid #8a4a20;text-align:center;padding:8px;font-size:13px;font-weight:600}
+.skip{position:absolute;right:-9999px;top:8px;background:#fff;color:#000;padding:8px 12px;border-radius:8px;z-index:100;text-decoration:none}
+.skip:focus{right:8px}
+
+/* Modal */
+.modal-shade{position:fixed;inset:0;background:#000b;z-index:60;opacity:0;visibility:hidden;transition:opacity .25s, visibility .25s}
+.modal-shade.open{opacity:1;visibility:visible}
+.modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.94);background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;z-index:61;width:min(480px,92vw);max-height:85vh;overflow:auto;opacity:0;visibility:hidden;box-shadow:var(--shadow);transition:opacity .25s, transform .25s, visibility .25s}
+.modal.open{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}
+.modal-head h3{margin:0;font-size:18px}
+.modal-body{line-height:1.85}
+.modal-body .steps{padding-right:22px}
+.modal-body .steps li{margin:10px 0}
+.modal-foot{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.modal-foot .btn{flex:1}
+
+@media(max-width:760px){
+  .app{padding:10px}
+  .quick{grid-template-columns:repeat(2,1fr)}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .numbers{grid-template-columns:repeat(2,1fr)}
+  .hero{padding:18px}
+  .top{align-items:flex-start}
+  .brand h1{font-size:17px}
+}
+@media(max-width:420px){
+  .tiles{grid-template-columns:1fr 1fr}
+  .numbers{grid-template-columns:1fr 1fr}
+  .top-actions .btn{padding:8px 10px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main-content">تجاوز إلى المحتوى</a>
+<div id="offlineBar" class="offline-bar" hidden>وضع عدم الاتصال — الإرشادات وأرقام الطوارئ متاحة بدون إنترنت.</div>
+
+<div class="app">
+<header class="top">
+  <div class="brand">
+    <button class="btn icon" id="menuBtn" aria-label="فتح القائمة" aria-controls="drawer" aria-expanded="false" onclick="openDrawer()">☰</button>
+    <div class="logo" aria-hidden="true">🛟</div>
+    <div><h1>RESCUE 360</h1><small>منظومة الطوارئ والاستجابة السريعة</small></div>
+  </div>
+  <div class="top-actions"><button class="btn" onclick="nav('home')">الرئيسية</button></div>
+</header>
+
+<div class="drawer-shade" id="shade" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="القائمة الجانبية">
+  <div class="drawer-head">
+    <div><b>🛟 RESCUE 360</b><div class="muted small">قائمة الخدمات</div></div>
+    <button class="btn icon" aria-label="إغلاق القائمة" onclick="closeDrawer()">❌</button>
+  </div>
+  <nav>
+    <button class="navbtn" data-target="home" onclick="nav('home')">🏠 لوحة التحكم</button>
+    <div class="navgroup">الاستجابة الفورية</div>
+    <button class="navbtn" data-target="sos" onclick="nav('sos')">🆘 استغاثة SOS</button>
+    <button class="navbtn" data-target="numbers" onclick="nav('numbers')">📞 أرقام الطوارئ</button>
+    <button class="navbtn" data-target="location" onclick="nav('location')">📍 مشاركة الموقع</button>
+    <button class="navbtn" data-target="contacts" onclick="nav('contacts')">👥 جهات اتصالي</button>
+    <div class="navgroup">أدلة السلامة</div>
+    <button class="navbtn" data-target="fire" onclick="nav('fire')">🔥 الحرائق</button>
+    <button class="navbtn" data-target="firstaid" onclick="nav('firstaid')">🩺 الإسعافات الأولية</button>
+    <button class="navbtn" data-target="gas" onclick="nav('gas')">⚠️ تسرب الغاز</button>
+    <button class="navbtn" data-target="disaster" onclick="nav('disaster')">🌍 الكوارث</button>
+    <button class="navbtn" data-target="evacuation" onclick="nav('evacuation')">🚪 الإخلاء الآمن</button>
+    <div class="navgroup">الاستعداد والتخطيط</div>
+    <button class="navbtn" data-target="kit" onclick="nav('kit')">🎒 حقيبة الطوارئ</button>
+    <button class="navbtn" data-target="family" onclick="nav('family')">🏡 خطة العائلة</button>
+    <button class="navbtn" data-target="records" onclick="nav('records')">📝 سجل الحوادث</button>
+    <button class="navbtn" data-target="diag" onclick="nav('diag')">🩺 تشخيص الجهاز</button>
+    <button class="navbtn" data-target="help" onclick="nav('help')">ℹ️ احتياطات عامة</button>
+    <div class="navgroup">التطبيق</div>
+    <button class="navbtn" onclick="installApp()">📲 تثبيت التطبيق</button>
+  </nav>
+</aside>
+
+<main id="main-content">
+<section id="home" class="view active">
+  <div class="hero">
+    <div class="eyebrow">EMERGENCY • SAFETY • RESPONSE</div>
+    <h2>كل ثانية بتفرق.</h2>
+    <p>إرشادات موثوقة، وأرقام طوارئ رسمية، وأدوات استغاثة ومشاركة موقع. في الخطر الحقيقي، ابتعد عن المصدر واتصل بالجهة المختصة فوراً.</p>
+    <div class="hero-actions">
+      <button class="btn danger sos-big" onclick="nav('sos')">🆘 استغاثة SOS</button>
+      <button class="btn primary" onclick="nav('numbers')">📞 أرقام الطوارئ</button>
+    </div>
+  </div>
+
+  <div class="installbar">
+    <div style="flex:1;min-width:200px">
+      <b>📲 ثبّت RESCUE 360 على جهازك</b>
+      <div class="small muted" id="installHint">اضغط "تثبيت" — هنعرض عليك الطريقة المناسبة لجهازك.</div>
+    </div>
+    <button class="btn good" id="installBtn" onclick="installApp()">تثبيت</button>
+  </div>
+
+  <div class="section-head"><h3>حالة الجهاز</h3><span class="tag" id="secureTag">—</span></div>
+  <div class="pillrow" id="diagnostics"></div>
+
+  <div class="section-head"><h3>أرقام الطوارئ السريعة</h3><span class="tag">مصر</span></div>
+  <div class="numbers" id="dashboardNumbers"></div>
+
+  <div class="section-head"><h3>وصول سريع</h3><span class="tag">دليل التصرف الأولي</span></div>
+  <div class="quick">
+    <button onclick="nav('fire')"><span class="ico">🔥</span><b>حريق</b><small>إخلاء وسلامة</small></button>
+    <button onclick="nav('firstaid')"><span class="ico">🩹</span><b>إسعافات أولية</b><small>إرشادات عاجلة</small></button>
+    <button onclick="nav('gas')"><span class="ico">⚠️</span><b>تسرب غاز</b><small>تصرف آمن</small></button>
+    <button onclick="nav('evacuation')"><span class="ico">🚪</span><b>إخلاء</b><small>خطة خروج</small></button>
+  </div>
+
+  <div class="section-head"><h3>جميع مراكز المنظومة</h3></div>
+  <div class="tiles">
+    <div class="tile" onclick="nav('fire')"><div class="ico">🔥</div><h4>مركز الحرائق</h4><p>الحريق والدخان وطرق الإخلاء.</p></div>
+    <div class="tile" onclick="nav('firstaid')"><div class="ico">🩺</div><h4>الإسعافات الأولية</h4><p>نزيف وحروق واختناق.</p></div>
+    <div class="tile" onclick="nav('gas')"><div class="ico">🧯</div><h4>تسرب الغاز</h4><p>خطوات السلامة عند الاشتباه.</p></div>
+    <div class="tile" onclick="nav('disaster')"><div class="ico">🌧️</div><h4>الكوارث</h4><p>زلازل وسيول وعواصف.</p></div>
+    <div class="tile" onclick="nav('evacuation')"><div class="ico">🚪</div><h4>الإخلاء الآمن</h4><p>قوائم تحقق وخطة تجمع.</p></div>
+    <div class="tile" onclick="nav('location')"><div class="ico">📍</div><h4>مشاركة الموقع</h4><p>موقعك بموافقتك.</p></div>
+    <div class="tile" onclick="nav('contacts')"><div class="ico">👥</div><h4>جهات اتصالي</h4><p>إضافة يدوية واستيراد vCard.</p></div>
+    <div class="tile" onclick="nav('kit')"><div class="ico">🎒</div><h4>حقيبة الطوارئ</h4><p>قائمة تجهيزات محفوظة.</p></div>
+    <div class="tile" onclick="nav('family')"><div class="ico">🏡</div><h4>خطة العائلة</h4><p>نقطة تجمع وأدوار.</p></div>
+  </div>
+  <div class="alert red"><b>تنبيه:</b> RESCUE 360 دليل مساعد وليست جهة إنقاذ. لا تؤخر الاتصال بالطوارئ لاستخدام التطبيق.</div>
+</section>
+
+<section id="numbers" class="view"><button class="btn back" onclick="nav('home')">← رجوع</button><div class="section-head"><h3>📞 أرقام الطوارئ – مصر</h3></div><div class="numbers" id="numberList"></div><p class="muted">راجع الأرقام مع الجهات الرسمية دورياً.</p></section>
+
+<section id="fire" class="view"><button class="btn back" onclick="nav('home')">← رجوع</button><div class="section-head"><h3>🔥 مركز الحرائق</h3></div>
+<div class="alert red"><b>حريق ينتشر أو دخان كثيف:</b> اخرج فوراً، نبّه الآخرين، واتصل بـ180 من مكان آمن. لا تحاول إنقاذ الممتلكات.</div>
+<div class="card content"><h3>خطوات التصرف الآمن</h3><ol class="steps"><li>حذّر الموجودين وفعّل الإنذار إن أمكن.</li><li>اخرج عبر أقرب مسار آمن واستخدم السلالم لا المصاعد.</li><li>ابقَ منخفضاً إذا كان هناك دخان.</li><li>أغلق الأبواب خلفك إن أمكن.</li><li>توجه إلى نقطة تجمع بعيدة ولا تعد للمبنى.</li><li>اتصل بـ180 واذكر العنوان والأشخاص المحاصرين.</li></ol><h3>ممنوعات</h3><ul class="steps"><li>لا تستخدم الماء على حريق كهربائي أو زيت مشتعل.</li><li>لا تفتح باباً ساخناً أو يخرج من حوله دخان.</li><li>لا تستخدم المصعد ولا تقفز من ارتفاع.</li><li>لا تحاول إطفاء حريق كبير أو مجهول النوع.</li></ul></div>
+<button class="btn danger" onclick="callNumber('180')">اتصال بالحماية المدنية 180</button></section>
+
+<section id="gas" class="view"><button class="btn back" onclick="nav('home')">← رجوع</button><div class="section-head"><h3>⚠️ دليل تسرب الغاز</h3></div><div class="alert red"><b>اشتباه في تسرب؟</b> غادر المكان فوراً. لا تستخدم الهاتف أو مفاتيح الكهرباء داخل المنطقة المشتبه بها.</div><div class="card content"><ol class="steps"><li>لا تشعل ناراً أو سيجارة.</li><li>لا تشغّل أو توقف مفاتيح الكهرباء أو الشفاط.</li><li>لا تستخدم الهاتف داخل المكان المشتبه به.</li><li>اخرج أنت ومن معك إلى مكان مفتوح.</li><li>من الخارج اتصل بطوارئ الغاز 129.</li><li>لا تعد للمكان ولا تحاول إصلاح التسرب.</li></ol></div>
+<button class="btn danger" onclick="callNumber('129')">اتصال بطوارئ الغاز 129</button></section>
+
+<section id="firstaid" class="view"><button class="btn back" onclick="nav('home')">← رجوع</button><div class="section-head"><h3>🩺 الإسعافات الأولية</h3></div><div class="alert red">في الحالات المهددة للحياة اتصل بالإسعاف 123 فوراً.</div><div class="tiles">
+<div class="tile" onclick="showAid('bleed')"><div class="ico">🩸</div><h4>نزيف شديد</h4><p>ضغط مباشر وطلب الإسعاف.</p></div>
+<div class="tile" onclick="showAid('burn')"><div class="ico">🔥</div><h4>حروق</h4><p>تبريد بماء جارٍ.</p></div>
+<div class="tile" onclick="showAid('choke')"><div class="ico">🫁</div><h4>اختناق</h4><p>تمييز الانسداد الشديد.</p></div>
+<div class="tile" onclick="showAid('unconscious')"><div class="ico">🧍</div><h4>فقدان الوعي</h4><p>فحص الاستجابة والتنفس.</p></div>
+<div class="tile" onclick="showAid('seizure')"><div class="ico">⚡</div><h4>تشنجات</h4><p>حماية المصاب من الإصابة.</p></div>
+<div class="tile" onclick="showAid('heat')"><div class="ico">☀️</div><h4>ضربة الشمس</h4><p>تبريد عاجل.</p></div>
+</div><div id="aidDetail" class="card content hidden" style="margin-top:14px"></div></section>
+
+<section id="disaster" class="view"><button class="btn back" onclick="nav('home')">← رجوع</button><div class="section-head"><h3>🌍 دليل الكوارث</h3></div><div class="tiles">
+<div class="tile"><div class="ico">🌎</div><h4>الزلازل</h4><p>انخفض واحتمِ وتمسّك. ابتعد عن النوافذ والأشياء القابلة للسقوط. بعد الهزة تجنب المباني المتضررة.</p></div>
+<div class="tile"><div class="ico">🌊</div><h4>السيول والفيضانات</h4><p>انتقل إلى أرض مرتفعة. لا تمشِ أو تقد السيارة في مياه الفيضان.</p></div>
+<div class="tile"><div class="ico">🌪️</div><h4>العواصف</h4><p>ابقَ داخل مبنى متين بعيداً عن النوافذ.</p></div>
+<div class="tile"><div class="ico">🔌</div><h4>انقطاع الكهرباء</h4><p>استخدم مصباحاً يدوياً، ولا تلمس أسلاكاً ساقطة.</p></div>
+<div class="tile"><div class="ico">🏚️</div><h4>انهيار مبنى</h4><p>ابتعد عن المبنى، لا تدخل للبحث بنفسك، واتصل بالطوارئ.</p></div>
+<div class="tile"><div class="ico">🚗</div><h4>حادث طريق</h4><p>أمّن نفسك من المرور، لا تحرك المصاب إلا لدرء خطر، واتصل بالإسعاف.</p></div>
+</div></section>
+
+<section id="evacuation" class="view"><button class="btn back" onclick="nav('home')">← رجوع</button><div class="section-head"><h3>🚪 خطة الإخلاء</h3></div><div class="card"><p class="muted">علّم ما جهزته؛ تحفظ القائمة على جهازك.</p><div class="progress"><div id="evacProgress"></div></div><p id="evacCount" class="muted"></p><div id="evacList" class="checklist"></div><button class="btn" onclick="resetChecks('evac')">إعادة ضبط</button></div></section>
+
+<section id="kit" class="view"><button class="btn back" onclick="nav('home')">← رجوع</button><div class="section-head"><h3>🎒 حقيبة الطوارئ</h3></div><div class="card"><p class="muted">قائمة استرشادية — خصصها لاحتياجات أسرتك.</p><div class="progress"><div id="kitProgress"></div></div><p id="kitCount" class="muted"></p><div id="kitList" class="checklist"></div><button class="btn" onclick="resetChecks('kit')">إعادة ضبط</button></div></section>
+
+<section id="contacts" class="view"><button class="btn back" onclick="nav('home')">← رجوع</button><div class="section-head"><h3>👥 جهات اتصالي</h3></div>
+<div class="alert">تقدر تستورد من دفتر الهاتف (Chrome Android) أو من ملف <b>.vcf</b> (كل الأجهزة). الملف مايتفتحش في الخلفية.</div>
+<div class="row">
+  <button class="btn primary" onclick="pickContacts()">📱 استيراد من الهاتف</button>
+  <button class="btn" onclick="document.getElementById('vcfInput').click()">📄 استيراد من ملف vCard</button>
+  <button class="btn" onclick="exportContacts()">💾 تصدير نسخة</button>
+</div>
+<input type="file" id="vcfInput" accept=".vcf,text/vcard,text/x-vcard" class="hidden" onchange="importVCF(event)">
+<div class="card" style="margin-top:12px">
+  <div class="field"><label>الاسم</label><input id="contactName" placeholder="اسم الشخص"></div>
+  <div class="field"><label>رقم الهاتف</label><input id="contactPhone" type="tel" placeholder="+201234567890" dir="ltr"></div>
+  <button class="btn primary" onclick="addContact()">➕ إضافة جهة اتصال</button>
+  <div id="contactList" style="margin-top:14px"></div>
+</div>
+<p class="muted small">الاتصال يفتح تطبيق الهاتف. الرسائل تفتح تطبيق الرسائل — لا يمكن للمتصفح الإرسال تلقائياً.</p></section>
+
+<section id="location" class="view"><button class="btn back" onclick="nav('home')">← رجوع</button><div class="section-head"><h3>📍 تحديد ومشاركة الموقع</h3></div>
+<div class="alert">لن يطلب التطبيق موقعك إلا بعد الضغط على الزر. يمكنك رفض الإذن في أي وقت.</div>
+<button class="btn primary" onclick="getLocation()">📍 تحديد موقعي الآن</button>
+<div id="locationResult" class="result">لم يتم تحديد الموقع بعد.</div>
+<div class="pillrow" style="margin-top:10px">
+  <button id="shareLocation" class="btn good hidden" onclick="shareLocation()">📤 مشاركة الرابط</button>
+  <button class="btn hidden" id="copyLocation" onclick="copyLocation()">📋 نسخ الرابط</button>
+  <button class="btn hidden" id="mapLocation" onclick="openMap()">🗺️ فتح على الخريطة</button>
+</div>
+<p class="muted small">يحتاج تحديد الموقع HTTPS أو localhost. لا يوجد تتبع في الخلفية.</p></section>
+
+<section id="sos" class="view"><button class="btn back" onclick="nav('home')">← رجوع</button><div class="section-head"><h3>🆘 استغاثة SOS</h3></div>
+<div class="alert red"><b>خطر مباشر؟</b> اتصل بالجهة المختصة الآن، لا تنتظر تجهيز رسالة.</div>
+<div class="card">
+  <div class="field"><label>جهة الاتصال</label><select id="sosContact"></select></div>
+  <div class="field"><label>رسالة الاستغاثة</label><textarea id="sosMessage">أنا بحاجة إلى مساعدة عاجلة. من فضلك تواصل معي فوراً.</textarea></div>
+  <label class="check"><input type="checkbox" id="includeLoc"> أوافق على تضمين رابط موقعي الحالي إذا حددته.</label>
+  <div class="pillrow" style="margin-top:14px">
+    <button class="btn danger" onclick="prepareSOS('sms')">📩 رسالة SMS</button>
+    <button class="btn good" onclick="prepareSOS('whatsapp')">💬 واتساب</button>
+    <button class="btn" onclick="prepareSOS('copy')">📋 نسخ</button>
+  </div>
+  <div class="pillrow" style="margin-top:8px">
+    <button class="btn" onclick="callNumber('123')">📞 الإسعاف 123</button>
+    <button class="btn" onclick="callNumber('122')">👮 الشرطة 122</button>
+    <button class="btn" onclick="callNumber('180')">🔥 المطافئ 180</button>
+  </div>
+  <div id="sosStatus" class="result">اختر قناة — الرسالة تُراجعها قبل الإرسال.</div>
+</div></section>
+
+<section id="family" class="view"><button class="btn back" onclick="nav('home')">← رجوع</button><div class="section-head"><h3>🏡 خطة الطوارئ العائلية</h3></div><div class="card">
+<div class="field"><label>نقطة تجمع قريبة</label><input id="meetNear" placeholder="مكان آمن معروف للجميع"></div>
+<div class="field"><label>نقطة تجمع خارج الحي</label><input id="meetFar" placeholder="عنوان أو معلم واضح"></div>
+<div class="field"><label>شخص اتصال بديل خارج المنطقة</label><input id="familyRelay" placeholder="الاسم ورقم الهاتف"></div>
+<div class="field"><label>تعليمات خاصة</label><textarea id="familyNotes" placeholder="احتياجات الأطفال أو كبار السن أو الأدوية..."></textarea></div>
+<button class="btn primary" onclick="saveFamily()">💾 حفظ الخطة</button>
+<div id="familyStatus" class="result"></div>
+</div></section>
+
+<section id="records" class="view"><button class="btn back" onclick="nav('home')">← رجوع</button><div class="section-head"><h3>📝 سجل الحوادث والملاحظات</h3></div><div class="card">
+<div class="field"><label>عنوان السجل</label><input id="recordTitle" placeholder="مثال: ملاحظة سلامة المنزل"></div>
+<div class="field"><label>التفاصيل</label><textarea id="recordBody" placeholder="اكتب الملاحظة أو تفاصيل الواقعة..."></textarea></div>
+<div class="row">
+  <button class="btn primary" onclick="addRecord()">💾 حفظ</button>
+  <button class="btn" onclick="exportRecords()">📤 تصدير JSON</button>
+</div>
+<div id="recordList" style="margin-top:14px"></div>
+</div></section>
+
+<section id="diag" class="view"><button class="btn back" onclick="nav('home')">← رجوع</button><div class="section-head"><h3>🩺 تشخيص الجهاز والإمكانيات</h3></div>
+<div class="card"><div id="diagFull" class="content"></div></div>
+<div class="section-head"><h3>ملفات PWA</h3></div>
+<div class="card">
+<p class="muted">لو زر التثبيت مش بيتفعّل تلقائياً، حمّل الملفات دي وحطها جنب <code>index.html</code> على سيرفر HTTPS.</p>
+<div class="row">
+  <button class="btn primary" onclick="downloadFile('manifest.webmanifest', manifestContent())">⬇️ manifest.webmanifest</button>
+  <button class="btn primary" onclick="downloadFile('sw.js', swContent())">⬇️ sw.js</button>
+</div>
+<div class="alert">بعد ما تحط الملفات، اعمل refresh — هيشتغل التثبيت التلقائي على Chrome/Edge/Android.</div>
+</div></section>
+
+<section id="help" class="view"><button class="btn back" onclick="nav('home')">← رجوع</button><div class="section-head"><h3>ℹ️ احتياطات عامة</h3></div><div class="card content"><ol class="steps">
+<li>حافظ على هدوئك، وابتعد عن مصدر الخطر.</li>
+<li>لا تدخل مكاناً به دخان أو غاز دون تدريب ومعدات.</li>
+<li>أعطِ موظف الطوارئ عنواناً واضحاً ونوع الخطر وعدد المصابين.</li>
+<li>لا تنشر صور المصابين أو بياناتهم.</li>
+<li>لا تلمس أسلاك الكهرباء الساقطة أو المواد الكيميائية.</li>
+<li>ساعد الأطفال وكبار السن إذا كان آمناً.</li>
+<li>اعتمد على التحذيرات الرسمية، وتجنب الشائعات.</li>
+</ol></div></section>
+</main>
+
+<div class="footer">RESCUE 360 © منظومة مساعدة للطوارئ • ليست بديلاً عن خدمات الإنقاذ أو التدريب الطبي المعتمد.</div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal-shade" id="modalShade" onclick="closeModal()"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-head"><h3 id="modalTitle">—</h3><button class="btn icon" onclick="closeModal()" aria-label="إغلاق">✖</button></div>
+  <div class="modal-body" id="modalBody"></div>
+  <div class="modal-foot" id="modalFoot"></div>
+</div>
+
+<noscript><div class="alert red" style="margin:12px">هذا التطبيق يحتاج JavaScript.</div></noscript>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= UTILITIES ================= */
+const $ = id => document.getElementById(id);
+const escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sanitizePhone = p => String(p).replace(/[^+0-9]/g, '');
+const safeGet = (k, def) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch { return def; } };
+const safeSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { toast('تعذر الحفظ — مساحة التخزين ممتلئة أو محظورة', 'err'); return false; } };
+const haptic = (ms = 10) => { try { navigator.vibrate?.(ms); } catch {} };
+const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+const isSecure = () => window.isSecureContext || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+
+/* ================= TOAST ================= */
+let toastTimer;
+function toast(msg, type){
+  const el = $('toast');
+  el.textContent = msg;
+  el.className = 'toast show' + (type ? ' ' + type : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.classList.remove('show'); }, 3500);
+}
+
+/* ================= MODAL ================= */
+function showModal(title, bodyHTML, footHTML){
+  $('modalTitle').textContent = title;
+  $('modalBody').innerHTML = bodyHTML;
+  $('modalFoot').innerHTML = footHTML || '';
+  $('modal').classList.add('open');
+  $('modalShade').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){
+  $('modal').classList.remove('open');
+  $('modalShade').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ================= DRAWER ================= */
+let lastFocused = null;
+function openDrawer(){
+  lastFocused = document.activeElement;
+  $('drawer').classList.add('open');
+  $('shade').classList.add('open');
+  $('menuBtn').setAttribute('aria-expanded','true');
+  $('drawer').querySelector('.navbtn')?.focus();
+}
+function closeDrawer(){
+  $('drawer').classList.remove('open');
+  $('shade').classList.remove('open');
+  $('menuBtn').setAttribute('aria-expanded','false');
+  lastFocused?.focus?.();
+}
+
+/* ================= ROUTING ================= */
+let currentView = 'home';
+function showView(id, updateHash){
+  if(!$(id) || !$(id).classList.contains('view')) id = 'home';
+  if(updateHash !== false && location.hash.slice(1) !== id) location.hash = id;
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  $(id).classList.add('active');
+  currentView = id;
+  window.scrollTo({top:0, behavior:'smooth'});
+  if(id === 'sos'){ requestWakeLock(); renderSOSContacts(); }
+  else { releaseWakeLock(); }
+  if(id === 'contacts') renderContacts();
+  if(id === 'records') renderRecords();
+  if(id === 'evacuation') renderChecks('evac', evacItems);
+  if(id === 'kit') renderChecks('kit', kitItems);
+  if(id === 'diag') renderDiagnostics(true);
+  document.querySelectorAll('.navbtn').forEach(b => b.classList.toggle('active', b.dataset.target === id));
+  closeDrawer();
+}
+function nav(id){ haptic(); showView(id); }
+window.addEventListener('hashchange', () => {
+  const id = location.hash.slice(1) || 'home';
+  if($(id)?.classList.contains('view')) showView(id, false);
+});
+
+/* ================= WAKE LOCK ================= */
+let wakeLock = null;
+async function requestWakeLock(){
+  if(!('wakeLock' in navigator)) return;
+  try {
+    wakeLock = await navigator.wakeLock.request('screen');
+    wakeLock.addEventListener('release', () => { wakeLock = null; });
+  } catch {}
+}
+function releaseWakeLock(){
+  try { wakeLock?.release(); } catch {}
+  wakeLock = null;
+}
+
+/* ================= EMERGENCY NUMBERS ================= */
+const emergencyNumbers = [
+  ['الإسعاف','123','🚑'],['الحماية المدنية / المطافئ','180','🔥'],
+  ['شرطة النجدة','122','👮'],['طوارئ الغاز','129','⚠️'],
+  ['طوارئ الكهرباء','121','⚡'],['طوارئ المياه','125','💧'],
+  ['شرطة المرور','128','🚦'],['شرطة السياحة','126','🏛️']
+];
+function callNumber(n){
+  haptic();
+  const clean = sanitizePhone(n);
+  if(!clean){ toast('رقم غير صالح', 'err'); return; }
+  location.href = 'tel:' + clean;
+}
+function numberCard([name, num, ico]){
+  return `<div class="number"><div>${ico} ${escapeHTML(name)}</div><strong>${escapeHTML(num)}</strong><button class="btn primary" data-phone="${escapeHTML(num)}" onclick="callNumber(this.dataset.phone)">اتصال</button></div>`;
+}
+$('numberList').innerHTML = emergencyNumbers.map(numberCard).join('');
+$('dashboardNumbers').innerHTML = emergencyNumbers.slice(0,4).map(numberCard).join('');
+
+/* ================= FIRST AID ================= */
+const aid = {
+  bleed:['النزيف الشديد',[
+    'اتصل بالإسعاف 123 أو اطلب من شخص الاتصال.',
+    'اضغط بقوة وباستمرار على موضع النزيف بقطعة قماش نظيفة.',
+    'إذا تشبعت الضمادة، أضف طبقات فوقها ولا تنزع الأولى.',
+    'لا تحاول إزالة جسم مغروس؛ اضغط حوله وثبّته.',
+    'استخدم عاصبة فقط إذا كنت مدرّباً أو بتوجيه من الطوارئ.'
+  ]],
+  burn:['الحروق',[
+    'أبعد المصاب عن مصدر الحرارة إذا كان آمناً.',
+    'برّد الحرق بماء جارٍ بارد معتدل لمدة 20 دقيقة.',
+    'انزع الحُلي والملابس غير الملتصقة بالجلد.',
+    'غطِّ الحرق بغطاء نظيف غير لاصق.',
+    'لا تستخدم الثلج أو الزيوت أو معجون الأسنان، ولا تفقأ الفقاعات.',
+    'اطلب المساعدة الطبية للحروق الكبيرة أو حروق الوجه واليدين.'
+  ]],
+  choke:['الاختناق',[
+    'إذا كان يستطيع السعال أو الكلام، شجعه على السعال وراقبه.',
+    'إذا لم يستطع التنفس أو الكلام، اطلب الإسعاف فوراً.',
+    'تختلف خطوات إسعاف البالغين والأطفال والرضع؛ اتبع تدريبك.',
+    'إذا فقد الوعي، ابدأ الإنعاش إذا كنت مدرّباً.',
+    'لا تدخل أصابعك في الفم عشوائياً.'
+  ]],
+  unconscious:['فقدان الوعي',[
+    'تحقق من أمان المكان أولاً.',
+    'نادِ الشخص وربّت على كتفه برفق.',
+    'اطلب الإسعاف 123 فوراً إذا لم يستجب.',
+    'افحص التنفس. إذا لم يكن يتنفس طبيعياً، ابدأ CPR واستخدم AED إن توفر.',
+    'إذا يتنفس طبيعياً، ضعه في وضع الإفاقة وراقب تنفسه.',
+    'لا تعطِ فاقد الوعي طعاماً أو شراباً.'
+  ]],
+  seizure:['التشنجات',[
+    'أبعد الأشياء الصلبة والخطرة عن المصاب واحمِ رأسه بشيء لين.',
+    'لا تثبّت جسمه ولا تحاول إيقاف الحركات.',
+    'لا تضع أي شيء في فمه.',
+    'احسب المدة، وبعدها تحقق من التنفس وابقَ معه.',
+    'اطلب الإسعاف إذا استمرت 5 دقائق أو تكررت أو كانت الأولى أو حدثت إصابة.'
+  ]],
+  heat:['ضربة الشمس والإجهاد الحراري',[
+    'انقل الشخص إلى مكان أبرد وظليل.',
+    'خفف الملابس وابدأ التبريد بقطعة قماش مبللة ومروحة.',
+    'إذا واعياً وقادراً على البلع، أعطه رشفات ماء.',
+    'الارتباك أو الإغماء أو التشنج = طوارئ: اتصل بالإسعاف.',
+    'لا تعطِ فاقد الوعي أي شيء بالفم.'
+  ]]
+};
+function showAid(k){
+  const a = aid[k]; if(!a) return;
+  haptic();
+  const el = $('aidDetail');
+  el.classList.remove('hidden');
+  el.innerHTML = '<h3>' + escapeHTML(a[0]) + '</h3><ol class="steps">' +
+    a[1].map(x => '<li>' + escapeHTML(x) + '</li>').join('') +
+    '</ol><button class="btn danger" onclick="callNumber(\'123\')">📞 اتصال بالإسعاف 123</button>';
+  el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ================= CHECKLISTS ================= */
+const evacItems = [
+  'اعرف مخرجين آمنين على الأقل من المنزل أو مكان العمل.',
+  'اتفق مع الأسرة على نقطة تجمع قريبة وأخرى خارج الحي.',
+  'احفظ أرقام الطوارئ وجهات الاتصال.',
+  'جهّز وسيلة لمساعدة الأطفال وكبار السن وذوي الإعاقة.',
+  'اعرف أماكن محابس الخدمات دون الاقتراب منها أثناء الخطر.',
+  'احتفظ بنسخ الوثائق المهمة في مكان آمن.',
+  'لا تستخدم المصعد أثناء الحريق أو الزلزال.'
+];
+const kitItems = [
+  'مياه شرب كافية لأفراد الأسرة.',
+  'أطعمة مغلفة طويلة الصلاحية وفتاحة يدوية.',
+  'مصباح يدوي وبطاريات احتياطية.',
+  'شاحن متنقل مشحون وكابلات.',
+  'حقيبة إسعافات أولية.',
+  'الأدوية الضرورية والوصفات الطبية.',
+  'نسخ من الوثائق وأرقام الاتصال.',
+  'ملابس مناسبة وبطانية.',
+  'مستلزمات الأطفال وكبار السن وذوي الإعاقة.',
+  'مستلزمات النظافة الشخصية.',
+  'صفارة وأداة متعددة الاستخدامات آمنة.'
+];
+const getListFor = type => type === 'evac' ? evacItems : kitItems;
+function renderChecks(type, items){
+  items = items || getListFor(type);
+  const vals = safeGet('r360_' + type, []);
+  $(type + 'List').innerHTML = items.map((x, i) =>
+    `<label class="check"><input type="checkbox" ${vals.includes(i) ? 'checked' : ''} onchange="toggleCheck('${type}',${i},this.checked)"><span>${escapeHTML(x)}</span></label>`
+  ).join('');
+  updateProgress(type, items.length);
+}
+function toggleCheck(type, i, on){
+  haptic(8);
+  const k = 'r360_' + type;
+  let a = safeGet(k, []);
+  a = on ? [...new Set([...a, i])] : a.filter(x => x !== i);
+  safeSet(k, a);
+  updateProgress(type, getListFor(type).length);
+}
+function updateProgress(type, total){
+  const a = safeGet('r360_' + type, []);
+  const p = total ? Math.round(a.length / total * 100) : 0;
+  $(type + 'Progress').style.width = p + '%';
+  $(type + 'Count').textContent = `تم إنجاز ${a.length} من ${total} (${p}%)`;
+}
+function resetChecks(type){
+  if(!confirm('إعادة ضبط القائمة بالكامل؟')) return;
+  localStorage.removeItem('r360_' + type);
+  renderChecks(type);
+  toast('تمت إعادة الضبط', 'ok');
+}
+
+/* ================= CONTACTS ================= */
+let contacts = safeGet('r360_contacts', []);
+function saveContacts(){ safeSet('r360_contacts', contacts); }
+function addContact(){
+  haptic();
+  const n = $('contactName').value.trim();
+  const p = $('contactPhone').value.trim();
+  if(!n || !p){ toast('أدخل الاسم ورقم الهاتف', 'err'); return; }
+  if(!/^[+0-9][0-9 +()\-]{5,19}$/.test(p)){ toast('صيغة الرقم غير صحيحة', 'err'); return; }
+  if(contacts.some(c => sanitizePhone(c.p) === sanitizePhone(p))){ toast('الرقم موجود بالفعل', 'err'); return; }
+  contacts.push({id: Date.now(), n, p});
+  if(saveContacts()){
+    $('contactName').value = '';
+    $('contactPhone').value = '';
+    renderContacts(); renderSOSContacts();
+    toast('تمت الإضافة', 'ok');
+  }
+}
+function renderContacts(){
+  const el = $('contactList');
+  if(!contacts.length){ el.innerHTML = '<p class="muted">لم تضف جهات اتصال بعد.</p>'; return; }
+  el.innerHTML = contacts.map(c => `
+    <div class="result" data-id="${c.id}">
+      <b>${escapeHTML(c.n)}</b>
+      <div class="muted" dir="ltr">${escapeHTML(c.p)}</div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn primary" data-act="call">📞 اتصال</button>
+        <button class="btn" data-act="sms">✉️ رسالة</button>
+        <button class="btn" data-act="share">📤 مشاركة</button>
+        <button class="btn" data-act="del">🗑️ حذف</button>
+      </div>
+    </div>`).join('');
+}
+$('contactList').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-act]'); if(!btn) return;
+  const box = btn.closest('[data-id]'); if(!box) return;
+  const id = Number(box.dataset.id);
+  const c = contacts.find(x => x.id === id); if(!c) return;
+  haptic();
+  const act = btn.dataset.act;
+  if(act === 'call') callNumber(c.p);
+  else if(act === 'sms') location.href = 'sms:' + sanitizePhone(c.p);
+  else if(act === 'share') shareContact(c);
+  else if(act === 'del'){
+    if(confirm('حذف جهة الاتصال؟')){
+      contacts = contacts.filter(x => x.id !== id);
+      saveContacts(); renderContacts(); renderSOSContacts();
+      toast('تم الحذف', 'ok');
+    }
+  }
+});
+function shareContact(c){
+  const t = c.n + ' ' + c.p;
+  if(navigator.share) navigator.share({title:'جهة اتصال', text:t}).catch(()=>{});
+  else if(navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast('تم النسخ', 'ok'));
+  else toast(t);
+}
+async function pickContacts(){
+  haptic();
+  if(!navigator.contacts || !navigator.contacts.select){
+    toast('استيراد من دفتر الهاتف غير مدعوم — استخدم ملف vCard', 'err');
+    return;
+  }
+  try {
+    const picked = await navigator.contacts.select(['name','tel'], {multiple:true});
+    let added = 0;
+    picked.forEach(x => {
+      const n = (x.name || [])[0] || 'جهة اتصال';
+      const p = (x.tel || [])[0];
+      if(p && !contacts.some(c => sanitizePhone(c.p) === sanitizePhone(p))){
+        contacts.push({id: Date.now() + Math.random(), n, p}); added++;
+      }
+    });
+    saveContacts(); renderContacts(); renderSOSContacts();
+    toast('تم استيراد ' + added + ' جهة', 'ok');
+  } catch(err){
+    toast(err.name === 'AbortError' ? 'تم الإلغاء' : 'تعذر الاستيراد', 'err');
+  }
+}
+function importVCF(ev){
+  const file = ev.target.files?.[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const text = String(reader.result || '');
+    const cards = text.split(/END:VCARD/i);
+    let added = 0;
+    cards.forEach(card => {
+      const nameMatch = card.match(/(?:^|\n)FN[;:]([^\r\n]+)/i) || card.match(/(?:^|\n)N[;:]([^\r\n]+)/i);
+      const telMatch = card.match(/(?:^|\n)TEL[^:\r\n]*:([^\r\n]+)/i);
+      if(nameMatch && telMatch){
+        let n = nameMatch[1].trim().replace(/;+/g, ' ').trim();
+        let p = telMatch[1].trim();
+        if(n && p && !contacts.some(c => sanitizePhone(c.p) === sanitizePhone(p))){
+          contacts.push({id: Date.now() + Math.random(), n, p}); added++;
+        }
+      }
+    });
+    if(added){
+      saveContacts(); renderContacts(); renderSOSContacts();
+      toast('تم استيراد ' + added + ' جهة', 'ok');
+    } else {
+      toast('لا توجد جهات صالحة في الملف', 'err');
+    }
+    ev.target.value = '';
+  };
+  reader.readAsText(file);
+}
+function exportContacts(){
+  downloadFile('rescue360-contacts.json', JSON.stringify(contacts, null, 2), 'application/json');
+  toast('تم تصدير الملف', 'ok');
+}
+function renderSOSContacts(){
+  const sel = $('sosContact');
+  if(!contacts.length){
+    sel.innerHTML = '<option value="">أضف جهة اتصال أولاً</option>';
+    return;
+  }
+  sel.innerHTML = contacts.map(c => `<option value="${c.id}">${escapeHTML(c.n)} – ${escapeHTML(c.p)}</option>`).join('');
+}
+
+/* ================= LOCATION ================= */
+let currentCoords = null;
+function getLocation(){
+  haptic();
+  if(!navigator.geolocation){ $('locationResult').textContent = 'المتصفح لا يدعم تحديد الموقع.'; return; }
+  $('locationResult').textContent = 'جارٍ طلب إذن الموقع...';
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      currentCoords = {lat: pos.coords.latitude, lon: pos.coords.longitude, accuracy: Math.round(pos.coords.accuracy)};
+      const url = 'https://maps.google.com/?q=' + currentCoords.lat + ',' + currentCoords.lon;
+      $('locationResult').innerHTML = `✅ تم تحديد الموقع (دقة ~${currentCoords.accuracy}م)<br><a href="${url}" target="_blank" rel="noopener">فتح على الخريطة</a>`;
+      ['shareLocation','copyLocation','mapLocation'].forEach(id => $(id).classList.remove('hidden'));
+    },
+    err => {
+      $('locationResult').textContent = err.code === 1
+        ? 'تم رفض إذن الموقع. اسمح به من إعدادات المتصفح.'
+        : 'تعذر تحديد الموقع؛ تحقق من GPS والاتصال.';
+    },
+    {enableHighAccuracy:true, timeout:12000, maximumAge:0}
+  );
+}
+function shareLocation(){
+  if(!currentCoords) return;
+  haptic();
+  const u = 'https://maps.google.com/?q=' + currentCoords.lat + ',' + currentCoords.lon;
+  if(navigator.share) navigator.share({title:'موقعي', text:'رابط موقعي:', url:u}).catch(()=>{});
+  else if(navigator.clipboard) navigator.clipboard.writeText(u).then(() => toast('تم النسخ', 'ok'));
+  else toast(u);
+}
+function copyLocation(){
+  if(!currentCoords) return;
+  const u = 'https://maps.google.com/?q=' + currentCoords.lat + ',' + currentCoords.lon;
+  navigator.clipboard?.writeText(u).then(() => toast('تم نسخ الرابط', 'ok')).catch(() => toast(u));
+}
+function openMap(){
+  if(!currentCoords) return;
+  window.open('https://maps.google.com/?q=' + currentCoords.lat + ',' + currentCoords.lon, '_blank', 'noopener');
+}
+
+/* ================= SOS ================= */
+function normalizeForWhatsApp(p){
+  let d = sanitizePhone(p).replace(/^\+/, '');
+  if(d.startsWith('0') && d.length === 11) d = '20' + d.slice(1); // Egypt default
+  return d;
+}
+function prepareSOS(channel){
+  haptic(20);
+  const id = Number($('sosContact').value);
+  const c = contacts.find(x => x.id === id);
+  if(!c){ $('sosStatus').textContent = 'أضف جهة اتصال أولاً من شاشة جهات الاتصال.'; return; }
+
+  let msg = $('sosMessage').value.trim() || 'أحتاج مساعدة عاجلة';
+  const wantLoc = $('includeLoc').checked;
+
+  const deliver = () => {
+    try {
+      if(channel === 'sms'){
+        location.href = 'sms:' + sanitizePhone(c.p) + '?&body=' + encodeURIComponent(msg);
+        $('sosStatus').textContent = 'تم فتح تطبيق الرسائل — راجع وأرسل.';
+      } else if(channel === 'whatsapp'){
+        const phone = normalizeForWhatsApp(c.p);
+        const url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(msg);
+        window.open(url, '_blank', 'noopener');
+        $('sosStatus').textContent = 'تم فتح واتساب — راجع وأرسل.';
+      } else if(channel === 'copy'){
+        const full = msg + '\n→ ' + c.p;
+        navigator.clipboard?.writeText(full).then(() => toast('تم نسخ الرسالة والرقم', 'ok'))
+          .catch(() => toast('تعذر النسخ', 'err'));
+        $('sosStatus').textContent = 'تم نسخ الرسالة والرقم.';
+      }
+    } catch(err){
+      toast('تعذر فتح التطبيق', 'err');
+    }
+  };
+
+  if(wantLoc && !currentCoords){
+    $('sosStatus').textContent = 'جارٍ تحديد الموقع قبل الإرسال...';
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        currentCoords = {lat: pos.coords.latitude, lon: pos.coords.longitude, accuracy: Math.round(pos.coords.accuracy)};
+        msg += '\n📍 موقعي: https://maps.google.com/?q=' + currentCoords.lat + ',' + currentCoords.lon;
+        deliver();
+      },
+      () => {
+        msg += '\n(تعذر تحديد الموقع)';
+        toast('تعذر تحديد الموقع — سيتم الإرسال بدونه', 'err');
+        deliver();
+      },
+      {enableHighAccuracy:true, timeout:10000, maximumAge:0}
+    );
+    return;
+  }
+  if(wantLoc && currentCoords){
+    msg += '\n📍 موقعي: https://maps.google.com/?q=' + currentCoords.lat + ',' + currentCoords.lon;
+  }
+  deliver();
+}
+
+/* ================= FAMILY ================= */
+function saveFamily(){
+  haptic();
+  const data = {
+    near: $('meetNear').value,
+    far: $('meetFar').value,
+    relay: $('familyRelay').value,
+    notes: $('familyNotes').value
+  };
+  if(safeSet('r360_family', data)){
+    $('familyStatus').textContent = '✅ تم الحفظ على هذا الجهاز.';
+    toast('تم حفظ الخطة', 'ok');
+  }
+}
+function loadFamily(){
+  const d = safeGet('r360_family', {});
+  $('meetNear').value = d.near || '';
+  $('meetFar').value = d.far || '';
+  $('familyRelay').value = d.relay || '';
+  $('familyNotes').value = d.notes || '';
+}
+
+/* ================= RECORDS ================= */
+let records = safeGet('r360_records', []);
+function addRecord(){
+  haptic();
+  const title = $('recordTitle').value.trim();
+  const body = $('recordBody').value.trim();
+  if(!title || !body){ toast('أدخل عنواناً وتفاصيل', 'err'); return; }
+  records.unshift({id: Date.now(), title, body, date: new Date().toLocaleString('ar-EG')});
+  if(safeSet('r360_records', records)){
+    $('recordTitle').value = '';
+    $('recordBody').value = '';
+    renderRecords();
+    toast('تم حفظ السجل', 'ok');
+  }
+}
+function renderRecords(){
+  const el = $('recordList');
+  if(!records.length){ el.innerHTML = '<p class="muted">لا توجد سجلات.</p>'; return; }
+  el.innerHTML = records.map(r => `
+    <div class="result" data-id="${r.id}">
+      <b>${escapeHTML(r.title)}</b>
+      <div class="muted small">${escapeHTML(r.date)}</div>
+      <p>${escapeHTML(r.body)}</p>
+      <button class="btn" data-act="del">🗑️ حذف</button>
+    </div>`).join('');
+}
+$('recordList').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-act="del"]'); if(!btn) return;
+  const id = Number(btn.closest('[data-id]').dataset.id);
+  if(!confirm('حذف هذا السجل؟')) return;
+  records = records.filter(r => r.id !== id);
+  safeSet('r360_records', records);
+  renderRecords();
+  toast('تم الحذف', 'ok');
+});
+function exportRecords(){
+  downloadFile('rescue360-records.json', JSON.stringify(records, null, 2), 'application/json');
+  toast('تم التصدير', 'ok');
+}
+
+/* ================= FILE HELPERS ================= */
+function downloadFile(name, content, type){
+  const blob = new Blob([content], {type: type || 'text/plain'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+
+/* ================= MANIFEST & ICONS ================= */
+function makeIcon(size){
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, size, size);
+  g.addColorStop(0, '#ff5364');
+  g.addColorStop(1, '#ff9d4d');
+  x.fillStyle = g;
+  x.fillRect(0, 0, size, size);
+  x.fillStyle = '#ffffff';
+  x.font = `900 ${Math.round(size * 0.42)}px system-ui, -apple-system, sans-serif`;
+  x.textAlign = 'center';
+  x.textBaseline = 'middle';
+  x.fillText('360', size / 2, size / 2 + size * 0.02);
+  return c.toDataURL('image/png');
+}
+function buildManifest(){
+  return {
+    name: 'RESCUE 360 - منظومة الطوارئ',
+    short_name: 'RESCUE 360',
+    description: 'إرشادات الطوارئ والاستعداد والاستغاثة',
+    start_url: location.pathname + location.search,
+    scope: './',
+    display: 'standalone',
+    orientation: 'portrait-primary',
+    background_color: '#0a1220',
+    theme_color: '#101827',
+    lang: 'ar',
+    dir: 'rtl',
+    categories: ['medical','safety','utilities'],
+    icons: [
+      {src: makeIcon(192), sizes: '192x192', type: 'image/png', purpose: 'any'},
+      {src: makeIcon(512), sizes: '512x512', type: 'image/png', purpose: 'any'},
+      {src: makeIcon(512), sizes: '512x512', type: 'image/png', purpose: 'maskable'}
+    ]
+  };
+}
+function manifestContent(){
+  const m = buildManifest();
+  return JSON.stringify(m, null, 2);
+}
+function swContent(){
+  return `/* RESCUE 360 Service Worker */
+const CACHE = 'rescue360-v1';
+const ASSETS = ['/', './', './index.html', './manifest.webmanifest'];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS).catch(()=>{})).then(()=>self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+});
+self.addEventListener('fetch', e => {
+  if(e.request.method !== 'GET') return;
+  e.respondWith(
+    caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
+      const copy = res.clone();
+      caches.open(CACHE).then(c => c.put(e.request, copy)).catch(()=>{});
+      return res;
+    }).catch(() => cached))
+  );
+});`;
+}
+async function ensureManifest(){
+  const link = document.querySelector('link[rel="manifest"]');
+  // Check if existing manifest loads
+  if(link && link.href && !link.href.startsWith('blob:')){
+    try {
+      const r = await fetch(link.href, {method:'GET', cache:'no-store'});
+      if(r.ok) return; // valid external manifest
+    } catch {}
+  }
+  // Generate runtime manifest
+  try {
+    const manifest = buildManifest();
+    const blob = new Blob([JSON.stringify(manifest)], {type:'application/manifest+json'});
+    const url = URL.createObjectURL(blob);
+    if(link) link.href = url;
+    else {
+      const newLink = document.createElement('link');
+      newLink.rel = 'manifest';
+      newLink.href = url;
+      document.head.appendChild(newLink);
+    }
+  } catch(err){
+    console.warn('Manifest generation failed:', err);
+  }
+}
+
+/* ================= INSTALL ================= */
+function detectPlatform(){
+  const ua = navigator.userAgent;
+  const iOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+  const iPadOS = /Mac/.test(ua) && 'ontouchend' in document;
+  const android = /Android/.test(ua);
+  const safari = /^((?!chrome|android|crios|fxios).)*safari/i.test(ua);
+  const firefox = /Firefox|FxiOS/.test(ua);
+  const chrome = /Chrome|CriOS/.test(ua) && !/Edg|OPR/.test(ua);
+  const edge = /Edg\//.test(ua);
+  return { ios: iOS || iPadOS, android, safari, firefox, chrome, edge, desktop: !android && !iOS && !iPadOS };
+}
+function updateInstallHint(){
+  const hint = $('installHint');
+  const btn = $('installBtn');
+  if(!hint || !btn) return;
+  if(isStandalone()){
+    hint.textContent = '✅ التطبيق مثبت ويعمل من الشاشة الرئيسية.';
+    btn.textContent = 'مثبت';
+    btn.disabled = true;
+    return;
+  }
+  if(window.__bipReady || window.__bip){
+    hint.textContent = '🎉 التطبيق جاهز للتثبيت — اضغط الزر.';
+    btn.disabled = false;
+  } else {
+    hint.textContent = 'اضغط "تثبيت" — هنعرض عليك الطريقة المناسبة لجهازك.';
+    btn.disabled = false;
+  }
+}
+function installGuideHTML(){
+  const p = detectPlatform();
+  if(p.ios){
+    return `
+      <h3>📲 التثبيت على iPhone / iPad</h3>
+      <ol class="steps">
+        <li>افتح التطبيق في متصفح <b>Safari</b>.</li>
+        <li>اضغط زر المشاركة <b>⬆️</b> في الشريط السفلي.</li>
+        <li>مرر لأسفل واختر <b>«إضافة إلى الشاشة الرئيسية»</b>.</li>
+        <li>اضغط <b>«إضافة»</b> أعلى اليمين.</li>
+      </ol>
+      <div class="alert">متصفحات أخرى على iOS (Chrome, Firefox) لا تدعم التثبيت — لازم Safari.</div>`;
+  }
+  if(p.android && p.firefox){
+    return `
+      <h3>📲 التثبيت على Firefox Android</h3>
+      <ol class="steps">
+        <li>اضغط قائمة <b>⋮</b> أعلى المتصفح.</li>
+        <li>اختر <b>«تثبيت»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</li>
+      </ol>`;
+  }
+  if(p.android){
+    return `
+      <h3>📲 التثبيت على Android (Chrome)</h3>
+      <ol class="steps">
+        <li>اضغط قائمة <b>⋮</b> أعلى يمين Chrome.</li>
+        <li>اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</li>
+        <li>أكد الضغط على <b>«تثبيت»</b>.</li>
+      </ol>
+      <div class="alert">لو الخيار مش موجود: تأكد إن الصفحة بتتفتح عبر HTTPS (مش http)، واستنى ثانية والصفحة تحمل بالكامل.</div>`;
+  }
+  return `
+    <h3>📲 التثبيت على الحاسوب</h3>
+    <ol class="steps">
+      <li><b>Chrome / Edge:</b> دوّر على أيقونة التثبيت <b>⊕</b> أو <b>💻</b> في شريط العنوان (يمين).</li>
+      <li>أو من قائمة <b>⋮</b> اختر <b>«تثبيت RESCUE 360»</b>.</li>
+      <li><b>Firefox:</b> لا يدعم التثبيت حالياً — استخدم Chrome/Edge.</li>
+    </ol>
+    <div class="alert">التثبيت يحتاج HTTPS أو localhost، ويعمل على Chrome 73+ وEdge 79+.</div>`;
+}
+async function installApp(){
+  haptic(15);
+  if(isStandalone()){ toast('التطبيق مثبت بالفعل ✅', 'ok'); return; }
+
+  const bip = window.__bip;
+  if(bip){
+    try {
+      bip.prompt();
+      const {outcome} = await bip.userChoice;
+      window.__bip = null;
+      window.__bipReady = false;
+      if(outcome === 'accepted'){
+        toast('✅ بدأ التثبيت — شوف الشاشة الرئيسية');
+      } else {
+        toast('تم إلغاء التثبيت — جرّب تاني من الزر', 'err');
+      }
+      updateInstallHint();
+    } catch(err){
+      toast('تعذر فتح نافذة التثبيت', 'err');
+      showModal('تثبيت التطبيق', installGuideHTML(), '<button class="btn primary" onclick="closeModal()">فهمت</button>');
+    }
+    return;
+  }
+
+  // No prompt — show guide with retry
+  showModal(
+    'تثبيت RESCUE 360',
+    installGuideHTML() +
+    '<div class="alert green" style="margin-top:14px"><b>ملاحظة:</b> لو ظهر زر تثبيت تلقائي في المتصفح، اضغطه مباشرة. هتلاقي كمان أزرار تحميل ملفات PWA في صفحة «تشخيص الجهاز».</div>',
+    '<button class="btn primary" onclick="closeModal()">تم</button><button class="btn" onclick="window.location.reload()">🔄 إعادة تحميل</button>'
+  );
+}
+
+/* ================= DIAGNOSTICS ================= */
+function renderDiagnostics(full){
+  const p = detectPlatform();
+  const online = navigator.onLine;
+  const geo = !!navigator.geolocation;
+  const share = !!navigator.share;
+  const contactsAPI = !!(navigator.contacts && navigator.contacts.select);
+  const clipboard = !!navigator.clipboard;
+  const secure = isSecure();
+  const standalone = isStandalone();
+  const bipReady = !!(window.__bipReady || window.__bip);
+  const swSupported = 'serviceWorker' in navigator;
+  const platformName = p.ios ? 'iOS' : p.android ? 'Android' : 'Desktop';
+  const browserName = p.edge ? 'Edge' : p.firefox ? 'Firefox' : p.chrome ? 'Chrome' : p.safari ? 'Safari' : 'غير معروف';
+
+  const pills = [
+    {ok: online, label: online ? '🌐 متصل' : '📴 غير متصل'},
+    {ok: secure, label: secure ? '🔒 اتصال آمن (HTTPS)' : '⚠️ اتصال غير آمن (HTTP)'},
+    {ok: geo, label: geo ? '📍 تحديد الموقع متاح' : '📍 تحديد الموقع غير متاح'},
+    {ok: share, label: share ? '📤 Web Share متاح' : '📤 Web Share غير متاح'},
+    {ok: contactsAPI, label: contactsAPI ? '👥 استيراد جهات الاتصال' : '👥 استيراد من دفتر غير متاح'},
+    {ok: clipboard, label: clipboard ? '📋 النسخ للحافظة' : '📋 النسخ غير متاح'},
+    {ok: swSupported, label: swSupported ? '⚙️ Service Worker مدعوم' : '⚙️ SW غير مدعوم'},
+    {ok: bipReady, label: bipReady ? '📲 التثبيت متاح تلقائياً' : '📲 التثبيت يدوي'},
+    {ok: standalone, label: standalone ? '✅ مثبت standalone' : '🌐 يعمل في المتصفح'}
+  ];
+  const pillHTML = pills.map(p => `<span class="pill ${p.ok ? 'ok' : 'warn'}">${p.label}</span>`).join('');
+  $('diagnostics').innerHTML = pillHTML;
+
+  if(full){
+    $('diagFull').innerHTML = `
+      <p><b>النظام:</b> ${platformName} — <b>المتصفح:</b> ${browserName}</p>
+      <p><b>UserAgent:</b></p>
+      <div class="result" style="font-size:12px;direction:ltr;text-align:left">${escapeHTML(navigator.userAgent)}</div>
+      <h3>حالة الميزات</h3>
+      <div class="pillrow">${pillHTML}</div>
+      <h3 style="margin-top:20px">نصائح</h3>
+      <ul class="steps">
+        ${!secure ? '<li>الاتصال غير آمن — استخدم HTTPS لتحديد الموقع وSW والتثبيت.</li>' : ''}
+        ${!bipReady && !standalone ? '<li>زر التثبيت التلقائي غير متاح — استخدم التعليمات المصوّرة.</li>' : ''}
+        ${!contactsAPI ? '<li>استيراد دفتر الهاتف غير مدعوم — استخدم ملف vCard.</li>' : ''}
+        ${!share ? '<li>Web Share غير متاح — سيتم استخدام النسخ للحافظة.</li>' : ''}
+      </ul>`;
+  }
+}
+
+/* ================= OFFLINE ================= */
+function updateOnline(){ $('offlineBar').hidden = navigator.onLine; renderDiagnostics(false); }
+window.addEventListener('online', updateOnline);
+window.addEventListener('offline', updateOnline);
+
+/* ================= SERVICE WORKER ================= */
+async function registerSW(){
+  if(!('serviceWorker' in navigator)) return;
+  if(!isSecure()) return;
+  try {
+    await navigator.serviceWorker.register('./sw.js', {scope: './'});
+    console.log('[RESCUE 360] SW registered');
+  } catch(err){
+    console.warn('[RESCUE 360] SW not available:', err.message);
+  }
+}
+
+/* ================= BOOT ================= */
+async function boot(){
+  // secure tag
+  $('secureTag').textContent = isSecure() ? '🔒 آمن' : '⚠️ غير آمن';
+
+  // manifest
+  await ensureManifest();
+
+  // service worker
+  registerSW();
+
+  // listen for prompt
+  window.addEventListener('bip-ready', () => { updateInstallHint(); renderDiagnostics(false); });
+  window.addEventListener('bip-installed', () => {
+    toast('🎉 تم تثبيت التطبيق بنجاح', 'ok');
+    updateInstallHint(); renderDiagnostics(false);
+  });
+
+  // render everything
+  loadFamily();
+  renderContacts();
+  renderRecords();
+  renderSOSContacts();
+  renderChecks('evac', evacItems);
+  renderChecks('kit', kitItems);
+  updateOnline();
+  updateInstallHint();
+
+  // route from hash
+  const start = location.hash.slice(1) || 'home';
+  showView(start, false);
+
+  // Esc closes modal & drawer
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape'){ closeModal(); closeDrawer(); }
+  });
+}
+
+/* ================= EXPOSE GLOBALS ================= */
+Object.assign(window, {
+  nav, openDrawer, closeDrawer, showView,
+  callNumber, showAid, toggleCheck, resetChecks,
+  addContact, pickContacts, importVCF, exportContacts,
+  getLocation, shareLocation, copyLocation, openMap,
+  prepareSOS, saveFamily, addRecord, exportRecords,
+  installApp, closeModal, downloadFile,
+  manifestContent, swContent
+});
+
+/* Start */
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();
+
+})();
+</script>
+</body>
+</html>
